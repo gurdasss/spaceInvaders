@@ -66,8 +66,16 @@ find_package(raylib 3.0 REQUIRED)
 # Replace 'main.cpp' with the name of your primary source file.
 # If you have multiple source files, list them all here.
 # For example: add_executable(my_raylib_app main.cpp Game.cpp)
-add_executable(${PROJECT_NAME} src/main.cpp
+add_executable(${PROJECT_NAME}
+        src/main.cpp
+        src/Game.cpp
 )
+
+# Add my project-specific directories as well
+target_include_directories(${PROJECT_NAME} PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/include # Add your custom header directory
+)
+
 
 # Link your executable against the found Raylib library.
 # We use the imported target name 'raylib' which is provided by the
